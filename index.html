@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SESEMAT BioTrack Copilot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>SESEMAT BioTrack</h1>
+        <p>Biometric attendance + AI copilot for school excellence</p>
+      </div>
+      <button id="seedDataBtn" class="ghost">Load demo data</button>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Student enrollment</h2>
+        <form id="studentForm" class="stack">
+          <input id="studentName" placeholder="Student name" required />
+          <input id="studentClass" placeholder="Class (e.g. S2A)" required />
+          <select id="biometricType" required>
+            <option value="">Biometric type</option>
+            <option value="Face ID">Face ID</option>
+            <option value="Fingerprint">Fingerprint</option>
+            <option value="Palm Scan">Palm Scan</option>
+          </select>
+          <input id="biometricCode" placeholder="Unique biometric code" required />
+          <button type="submit">Register student</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Biometric attendance check-in</h2>
+        <form id="attendanceForm" class="stack">
+          <input id="scanCode" placeholder="Scan biometric code" required />
+          <select id="sessionType" required>
+            <option value="">Session</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening prep">Evening prep</option>
+          </select>
+          <button type="submit">Verify + mark attendance</button>
+        </form>
+        <p id="scanResult" class="muted"></p>
+      </section>
+
+      <section class="card wide">
+        <h2>Attendance analytics</h2>
+        <div class="stats" id="stats"></div>
+        <canvas id="trendChart" width="700" height="240"></canvas>
+        <h3>At-risk students</h3>
+        <ul id="riskList"></ul>
+      </section>
+
+      <section class="card wide">
+        <h2>Class roster</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Biometric</th>
+              <th>Attendance %</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </section>
+
+      <section class="card wide">
+        <h2>BioTrack Copilot</h2>
+        <p class="muted">Ask things like: “Who is at risk?”, “How can we improve S2A attendance?”, “Give competition pitch points.”</p>
+        <div class="copilot">
+          <textarea id="copilotInput" rows="3" placeholder="Type your question..."></textarea>
+          <button id="askCopilotBtn">Ask copilot</button>
+        </div>
+        <div id="copilotReply" class="reply"></div>
+      </section>
+    </main>
+
+    <footer>
+      Built for SESEMAT competition demo • Offline-first prototype
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
